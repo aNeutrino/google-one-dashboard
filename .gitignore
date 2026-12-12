@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local secrets, SQLite DB, and persistent browser profiles (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# OS / Editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,26 @@
+{
+  "name": "google-one-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-hosted family dashboard for Google One AI Ultra quotas, monthly Cloud Gen AI credits, persistent SSO sessions, and daily Git standup summaries.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/shared",
+    "packages/server",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SERVER,WEB -c cyan,amber \"npm run dev -w @g1/server\" \"npm run dev -w @g1/web\"",
+    "build": "npm run build -w @g1/shared && npm run build -w @g1/server && npm run build -w @g1/web",
+    "start": "npm run start -w @g1/server",
+    "dns:ovh": "node scripts/configure-ovh-dns.mjs",
+    "sync:claude": "node scripts/sync-claude-usage.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

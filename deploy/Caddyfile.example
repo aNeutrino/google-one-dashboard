@@ -1,0 +1,17 @@
+# Private Tailscale HTTPS reverse proxy for one.fjfj.pl using Let's Encrypt DNS-01 (OVH)
+# Build Caddy with OVH DNS plugin: xcaddy build --with github.com/caddy-dns/ovh
+
+one.fjfj.pl {
+    bind 100.x.y.z  # Replace with your host's `tailscale ip -4`
+
+    tls {
+        dns ovh {
+            endpoint ovh-eu
+            application_key {env.OVH_APP_KEY}
+            application_secret {env.OVH_APP_SECRET}
+            consumer_key {env.OVH_CONSUMER_KEY}
+        }
+    }
+
+    reverse_proxy 127.0.0.1:3080
+}

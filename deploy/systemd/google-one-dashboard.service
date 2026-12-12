@@ -1,0 +1,15 @@
+[Unit]
+Description=Google One AI Ultra Family Dashboard
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/google-one-dashboard
+EnvironmentFile=/opt/google-one-dashboard/.env
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
